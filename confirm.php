@@ -18,7 +18,7 @@
         $gender = $_POST['gender'];
     }
 
-    if (preg_match('/[^ぁ-んァ-ヶー一-龠a-zA-Z\s]/u', $name)) {
+    if (!preg_match('/^[ぁ-んァ-ヶー一-龠a-zA-Z\s]+$/u', $name)) {
         echo "<p>名前はひらがな、カタカナ、漢字、英字のみ使用できます</p>";
         exit();
     }
